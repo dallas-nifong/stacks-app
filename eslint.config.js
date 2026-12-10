@@ -26,4 +26,11 @@ export default defineConfig([
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
     },
   },
+  {
+    // Tests and helper scripts run in Node, not the browser.
+    files: ['tests/**/*.js', 'scripts/**/*.mjs', '*.config.js'],
+    extends: [js.configs.recommended],
+    // (Screenshot scripts also run snippets inside the page, hence browser too.)
+    languageOptions: { globals: { ...globals.node, ...globals.browser }, sourceType: 'module' },
+  },
 ])

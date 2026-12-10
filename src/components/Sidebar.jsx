@@ -16,7 +16,7 @@ export default function Sidebar() {
 
       <nav style={{ display: "flex", flexDirection: "column", gap: 4, flex: 1 }}>
         <NavItem id="discover" label="Discover" icon="✦" />
-        <NavItem id="talks" label="Talks" icon="▶" />
+        <NavItem id="talks" label="Talks" icon="▶" badge="Soon" />
         <NavItem id="clubs" label="Book Clubs" icon="◎" />
         <NavItem id="voices" label="Trusted Voices" icon="♟" />
         <NavItem id="shelves" label="My Shelves" icon="📚" />

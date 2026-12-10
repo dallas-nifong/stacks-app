@@ -3,11 +3,11 @@ import { useLocation } from "react-router";
 import { AppStateContext } from "./appStateContext";
 import { BOOKS } from "../data/books";
 import { SHELVES } from "../data/shelves";
+import { useAuth } from "../auth/authContext";
 
 // Holds the state that used to live at the top of the single App component.
 // It stays in one place so it survives moving between pages, as before.
 export default function AppStateProvider({ children }) {
-  const [showWelcome, setShowWelcome] = useState(true);
   const [userBooks, setUserBooks] = useState({});
   const [selectedBook, setSelectedBook] = useState(null);
   const [moodFilter, setMoodFilter] = useState(null);
@@ -17,23 +17,19 @@ export default function AppStateProvider({ children }) {
   const [animateIn, setAnimateIn] = useState(true);
   const [userRatings, setUserRatings] = useState({});
   const [readingProgress, setReadingProgress] = useState({});
-  const [talkFilter, setTalkFilter] = useState("all");
-  const [playingTalk, setPlayingTalk] = useState(null);
-  const [talkLikes, setTalkLikes] = useState({});
   const [followedReaders, setFollowedReaders] = useState([]);
   const [joinedClubs, setJoinedClubs] = useState([]);
-  const [userProfile, setUserProfile] = useState({
-    name: "Mason",
-    handle: "mason_stacks",
-    avatar: "📖",
-    bio: "",
-    favoriteGenres: [],
-    joinDate: "March 2026",
-    theme: "dark",
-    spoilerDefault: "hide",
-    privateProfile: false,
-  });
-  const [editingProfile, setEditingProfile] = useState(false);
+  // The signed-in reader's real profile, in the shape the screens expect.
+  const { profile } = useAuth();
+  const userProfile = {
+    name: profile.display_name || profile.handle,
+    handle: profile.handle,
+    avatar: profile.avatar,
+    bio: profile.bio,
+    joinDate: new Date(profile.created_at).toLocaleDateString("en-US", { month: "long", year: "numeric" }),
+    spoilerDefault: profile.spoiler_default,
+    privateProfile: profile.is_private,
+  };
 
   // Replay the entrance animation when moving to a different section
   // (Discover, Clubs, ...). Opening a club stays inside the Clubs section.
@@ -89,7 +85,6 @@ export default function AppStateProvider({ children }) {
   const readCount = userBooks.read?.length || 0;
 
   const value = {
-    showWelcome, setShowWelcome,
     userBooks, setUserBooks,
     selectedBook, setSelectedBook,
     moodFilter, setMoodFilter,
@@ -99,13 +94,9 @@ export default function AppStateProvider({ children }) {
     animateIn,
     userRatings, setUserRatings,
     readingProgress, setReadingProgress,
-    talkFilter, setTalkFilter,
-    playingTalk, setPlayingTalk,
-    talkLikes, setTalkLikes,
     followedReaders, setFollowedReaders,
     joinedClubs, setJoinedClubs,
-    userProfile, setUserProfile,
-    editingProfile, setEditingProfile,
+    userProfile,
     addToShelf, removeFromShelf, getBookShelf,
     totalBooks, totalPages, readCount,
   };

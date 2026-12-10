@@ -1,12 +1,9 @@
-import { useNavigate } from "react-router";
 import { useAppState } from "../state/appStateContext";
 import { BOOKS } from "../data/books";
 import { READERS } from "../data/readers";
-import { TALKS } from "../data/talks";
 
 export default function TrustedVoicesPage() {
   const { followedReaders, setFollowedReaders, showToast, animateIn, setSelectedBook } = useAppState();
-  const navigate = useNavigate();
   return (
     <div>
       <div style={{ marginBottom: 32 }}>
@@ -53,7 +50,6 @@ export default function TrustedVoicesPage() {
           .sort((a, b) => b.matchScore - a.matchScore)
           .map((reader, i) => {
             const isFollowed = followedReaders.includes(reader.id);
-            const readerTalks = TALKS.filter(t => t.user === reader.id);
             return (
               <div key={reader.id} style={{
                 borderRadius: 16, background: "linear-gradient(145deg, #1e1e1e, #252525)",
@@ -163,16 +159,6 @@ export default function TrustedVoicesPage() {
                     </div>
                   </div>
 
-                  {/* Recent talks count */}
-                  {readerTalks.length > 0 && (
-                    <div style={{ paddingTop: 10, borderTop: "1px solid #222", display: "flex", alignItems: "center", gap: 6 }}>
-                      <span style={{ fontSize: 12, color: "#666" }}>▶</span>
-                      <span style={{ fontSize: 12, color: "#888" }}>{readerTalks.length} Talk{readerTalks.length > 1 ? "s" : ""}</span>
-                      <button onClick={() => navigate("/talks")} style={{ marginLeft: "auto", background: "none", border: "none", color: "#E8A838", cursor: "pointer", fontSize: 12, fontWeight: 600 }}>
-                        Watch →
-                      </button>
-                    </div>
-                  )}
                 </div>
               </div>
             );

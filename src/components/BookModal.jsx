@@ -1,12 +1,9 @@
-import { useNavigate } from "react-router";
 import { useAppState } from "../state/appStateContext";
 import { SHELVES } from "../data/shelves";
-import { TALKS } from "../data/talks";
 import StarRating from "./StarRating";
 
 export default function BookModal({ book, onClose }) {
   const { getBookShelf, readingProgress, setReadingProgress, userRatings, setUserRatings, addToShelf, removeFromShelf } = useAppState();
-  const navigate = useNavigate();
   const shelf = getBookShelf(book.id);
   const progress = readingProgress[book.id] || 0;
   return (
@@ -65,54 +62,6 @@ export default function BookModal({ book, onClose }) {
                 </button>
               )}
             </div>
-            {/* Talks for this book */}
-            {(() => {
-              const bookTalks = TALKS.filter(t => t.bookId === book.id);
-              if (bookTalks.length === 0) return null;
-              return (
-                <div style={{ marginTop: 20, paddingTop: 16, borderTop: "1px solid #2a2a2a" }}>
-                  <p style={{ fontSize: 12, color: "#777", fontWeight: 600, textTransform: "uppercase", letterSpacing: 1, marginBottom: 12 }}>
-                    Talks ({bookTalks.length})
-                  </p>
-                  {bookTalks.map(talk => (
-                    <div key={talk.id} style={{
-                      display: "flex", gap: 10, padding: "10px 12px", borderRadius: 10,
-                      background: "rgba(255,255,255,0.02)", border: "1px solid #222", marginBottom: 8,
-                      cursor: "pointer", transition: "border-color 0.2s",
-                    }}
-                      onClick={() => { onClose(); navigate("/talks"); }}
-                      onMouseEnter={e => e.currentTarget.style.borderColor = "#E8A83855"}
-                      onMouseLeave={e => e.currentTarget.style.borderColor = "#222"}
-                    >
-                      <div style={{
-                        width: 32, height: 32, borderRadius: "50%", flexShrink: 0,
-                        background: `${talk.color}33`, display: "flex",
-                        alignItems: "center", justifyContent: "center", fontSize: 15,
-                      }}>{talk.avatar}</div>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 3 }}>
-                          <span style={{ fontSize: 12, fontWeight: 700, color: "#ddd" }}>{talk.user}</span>
-                          <span style={{ fontSize: 10, color: "#555" }}>·</span>
-                          <span style={{ fontSize: 10, color: talk.spoilerFree ? "#27AE60" : "#e74c3c", fontWeight: 600 }}>
-                            {talk.spoilerFree ? "No Spoilers" : "Spoilers"}
-                          </span>
-                          <span style={{ fontSize: 10, color: "#555" }}>·</span>
-                          <span style={{ fontSize: 10, color: "#666" }}>{talk.duration}</span>
-                        </div>
-                        <p style={{ fontSize: 12, color: "#999", margin: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{talk.caption}</p>
-                      </div>
-                      <div style={{
-                        width: 28, height: 28, borderRadius: "50%", flexShrink: 0,
-                        background: "rgba(232,168,56,0.15)", display: "flex",
-                        alignItems: "center", justifyContent: "center",
-                      }}>
-                        <span style={{ fontSize: 11, marginLeft: 2, color: "#E8A838" }}>▶</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              );
-            })()}
           </div>
         </div>
       </div>

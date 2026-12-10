@@ -1,11 +1,15 @@
-import { useAppState } from "../state/appStateContext";
+import { useNavigate } from "react-router";
+import { GoldLink } from "../../auth/ui";
 
-export default function WelcomeOverlay() {
-  const { showWelcome, setShowWelcome } = useAppState();
-  if (!showWelcome) return null;
+// What signed-out visitors see: the original welcome screen, with
+// sign-up and log-in in place of "Start Exploring".
+export default function LandingPage() {
+  const navigate = useNavigate();
   return (
     <div style={{
-      position: "fixed", inset: 0, background: "rgba(8,8,8,0.95)",
+      position: "fixed", inset: 0, background: "linear-gradient(rgba(8,8,8,0.95), rgba(8,8,8,0.95)), #121212",
+      // Inherited from the app behind it in the original; set here directly.
+      color: "#e0e0e0", fontFamily: "'DM Sans', -apple-system, sans-serif",
       backdropFilter: "blur(20px)", zIndex: 3000,
       display: "flex", alignItems: "center", justifyContent: "center",
       animation: "fadeIn 0.5s ease",
@@ -41,7 +45,7 @@ export default function WelcomeOverlay() {
         }}>
           {[
             { icon: "✦", label: "Mood-Based Discovery" },
-            { icon: "▶", label: "Video Reviews (Talks)" },
+            { icon: "▶", label: "Video Reviews (Soon)" },
             { icon: "♟", label: "Taste-Match System" },
             { icon: "◎", label: "Spoiler-Safe Book Clubs" },
             { icon: "📚", label: "Smart Shelving & DNF" },
@@ -70,7 +74,7 @@ export default function WelcomeOverlay() {
         </div>
 
         <button
-          onClick={() => setShowWelcome(false)}
+          onClick={() => navigate("/signup")}
           style={{
             padding: "14px 40px", borderRadius: 14, border: "none",
             background: "linear-gradient(135deg, #E8A838, #D4912A)",
@@ -81,10 +85,10 @@ export default function WelcomeOverlay() {
           onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 12px 40px rgba(232,168,56,0.4)"; }}
           onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "0 8px 30px rgba(232,168,56,0.3)"; }}
         >
-          Start Exploring
+          Create your account
         </button>
 
-        <p style={{ fontSize: 12, color: "#444", marginTop: 16 }}>Interactive demo — click through all features</p>
+        <p style={{ fontSize: 13, color: "#777", marginTop: 16 }}>Already have an account? <GoldLink to="/login">Log in</GoldLink></p>
       </div>
     </div>
   );
