@@ -62,7 +62,7 @@ const filteredBooks = BOOKS.filter(b => {
       </div>
 
       {/* Book Grid */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(185, 1fr))", gap: 20 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(185px, 1fr))", gap: 20 }}>
         {filteredBooks.map((book, i) => <BookCard key={book.id} book={book} index={i} />)}
       </div>
       {filteredBooks.length === 0 && (
